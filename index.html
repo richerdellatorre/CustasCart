@@ -387,6 +387,159 @@
             border-color: rgba(255, 255, 255, 0.35);
         }
 
+        .tab-count-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 0.38rem;
+            border-radius: var(--radius-pill);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-muted);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            font-variant-numeric: tabular-nums;
+            transition: all var(--transition);
+        }
+
+        .tab-link.active .tab-count-badge {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* Variavel 3-Act Pill Selector */
+        .variavel-act-pills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 0;
+        }
+
+        .act-choice-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.15rem;
+            padding: 0.62rem 0.75rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .act-choice-btn small {
+            font-size: 0.71rem;
+            font-weight: 500;
+            opacity: 0.78;
+        }
+
+        .act-choice-btn:hover {
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+            background: var(--brand-primary-soft);
+        }
+
+        .act-choice-btn.active {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(29, 78, 216, 0.22);
+        }
+
+        .act-choice-btn.active small {
+            color: rgba(255, 255, 255, 0.88);
+            opacity: 1;
+        }
+
+        .quick-filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.38rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .filter-chip {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-pill);
+            padding: 0.22rem 0.62rem;
+            font-family: var(--font-sans);
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .filter-chip:hover {
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+            background: var(--brand-primary-soft);
+        }
+
+        .filter-chip.active {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: #ffffff;
+        }
+
+        .filter-match-count {
+            margin-left: auto;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .field-disabled-muted {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .field-disabled-muted .stepper-wrapper,
+        .field-disabled-muted input {
+            background: var(--bg-muted);
+            cursor: not-allowed;
+        }
+
+        .manual-pct-status {
+            margin-top: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.45rem 0.65rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-subtle);
+        }
+
+        .manual-pct-status.valid {
+            background: var(--success-soft);
+            border-color: var(--success-border);
+            color: var(--success);
+        }
+
+        .manual-pct-status.invalid {
+            background: var(--danger-soft);
+            border-color: var(--danger-border);
+            color: var(--danger);
+        }
+
         /* =========================================================
            5. WORKSPACE SPLIT-SCREEN (SEM OVERFLOW HIDDEN QUEBRANDO STICKY)
            ========================================================= */
@@ -857,17 +1010,6 @@
             background: var(--success-hover);
         }
 
-        .btn-whatsapp {
-            background: var(--success-soft);
-            color: var(--success);
-            border-color: var(--success-border);
-        }
-
-        .btn-whatsapp:hover:not(:disabled) {
-            background: var(--success);
-            color: #ffffff;
-        }
-
         .btn-danger {
             background: var(--danger);
             color: #ffffff;
@@ -1167,15 +1309,54 @@
             gap: 0.4rem;
         }
 
-        .budgeter-row {
-            margin-top: 0.85rem;
+        .saved-budgets-bar {
+            margin-top: 0.8rem;
             display: flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.4rem;
             background: var(--bg-subtle);
             border: 1px solid var(--border);
             border-radius: var(--radius-sm);
-            padding: 0.4rem 0.75rem;
+            padding: 0.38rem 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .saved-budgets-bar select {
+            flex: 1;
+            min-width: 170px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.34rem 2rem 0.34rem 0.55rem;
+            background-color: var(--bg-surface);
+        }
+
+        .saved-budgets-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .budget-meta-grid {
+            margin-top: 0.55rem;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.45rem;
+        }
+
+        .budgeter-row {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.36rem 0.65rem;
+            min-width: 0;
+        }
+
+        .budgeter-row.full-span {
+            grid-column: 1 / -1;
         }
 
         .budgeter-row label {
@@ -1313,7 +1494,32 @@
         .budget-empty p {
             font-size: 0.84rem;
             max-width: 320px;
-            margin: 0 auto;
+            margin: 0 auto 1rem;
+        }
+
+        .budget-empty-shortcuts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.45rem;
+        }
+
+        .empty-shortcut-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--brand-accent-text);
+            border-radius: var(--radius-pill);
+            padding: 0.34rem 0.78rem;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .empty-shortcut-btn:hover {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: #ffffff;
         }
 
         /* Budget Batch Banner */
@@ -1357,13 +1563,58 @@
             border-left-width: 4px;
             border-radius: var(--radius-md);
             margin-bottom: 0.65rem;
-            transition: transform var(--transition), box-shadow var(--transition);
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), opacity var(--transition);
             overflow: hidden;
         }
 
         .budget-item-card:hover {
             transform: translateY(-1px);
             box-shadow: var(--shadow-sm);
+        }
+
+        .budget-item-card.dragging {
+            opacity: 0.48;
+            transform: scale(0.99);
+            box-shadow: var(--shadow-md);
+        }
+
+        .budget-item-card.drag-over-top {
+            box-shadow: 0 -3px 0 0 var(--brand-primary);
+        }
+
+        .budget-item-card.drag-over-bottom {
+            box-shadow: 0 3px 0 0 var(--brand-primary);
+        }
+
+        .budget-item-card.card-highlight {
+            animation: cardHighlight 1.3s ease-out;
+        }
+
+        @keyframes cardHighlight {
+            0% { box-shadow: 0 0 0 3px var(--brand-primary); background: var(--brand-primary-soft); }
+            100% { box-shadow: var(--shadow-xs); background: var(--bg-surface); }
+        }
+
+        .drag-handle {
+            cursor: grab;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 28px;
+            border-radius: 6px;
+            flex-shrink: 0;
+            transition: color var(--transition), background var(--transition);
+        }
+
+        .drag-handle:hover {
+            color: var(--text-primary);
+            background: var(--bg-muted);
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
         }
 
         .budget-item-card.cat-notas { border-left-color: var(--cat-notas); }
@@ -1410,7 +1661,28 @@
         .budget-item-actions {
             display: flex;
             align-items: center;
-            gap: 0.15rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 0.12rem;
+        }
+
+        .budget-item-actions .btn-icon {
+            width: 28px;
+            height: 28px;
+        }
+
+        .budget-item-actions .btn-icon:disabled {
+            opacity: 0.28;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .details-toggle-btn svg {
+            transition: transform 0.22s ease;
+        }
+
+        .details-toggle-btn[aria-expanded="true"] svg {
+            transform: rotate(180deg);
         }
 
         .item-tags-container {
@@ -1762,6 +2034,28 @@
         .toast.toast-error { border-left: 4px solid #ef4444; }
         .toast.toast-info { border-left: 4px solid #3b82f6; }
 
+        .toast-message {
+            flex: 1;
+        }
+
+        .toast-action-btn {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 6px;
+            padding: 0.26rem 0.62rem;
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background var(--transition);
+        }
+
+        .toast-action-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
         @keyframes toastIn {
             from { opacity: 0; transform: translateY(10px) scale(0.96); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1784,11 +2078,58 @@
             color: var(--text-primary);
         }
 
+        .author-highlight {
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--brand-primary) 0%, #7c3aed 35%, #0ea5e9 65%, var(--brand-primary) 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--brand-primary);
+            filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.25));
+            animation: authorShimmer 3.8s linear infinite;
+            letter-spacing: 0.015em;
+        }
+
+        [data-theme="dark"] .author-highlight {
+            background-image: linear-gradient(90deg, #60a5fa 0%, #c084fc 35%, #38bdf8 65%, #60a5fa 100%);
+            filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.38));
+        }
+
+        .author-highlight::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, var(--brand-primary), #7c3aed, transparent);
+            opacity: 0.72;
+        }
+
+        @keyframes authorShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
         #print-header-info {
             display: none;
         }
 
+        /* Floating Mobile Summary Bar */
+        .mobile-budget-fab {
+            display: none;
+        }
+
         @media print {
+            * {
+                print-color-adjust: exact !important;
+                -webkit-print-color-adjust: exact !important;
+            }
+
             :root, [data-theme="dark"] {
                 --bg-app: #ffffff;
                 --bg-surface: #ffffff;
@@ -1804,6 +2145,7 @@
                 background: #ffffff !important;
                 color: #0f172a !important;
                 font-size: 10pt;
+                padding-bottom: 0 !important;
             }
 
             .no-print,
@@ -1811,10 +2153,14 @@
             .module-nav-wrapper,
             .input-section,
             .budget-header,
+            .saved-budgets-bar,
+            .budget-meta-grid,
             .budgeter-row,
             .budget-item-actions,
+            .drag-handle,
             .btn-remove-batch,
             .toast-container,
+            .mobile-budget-fab,
             footer.app-footer {
                 display: none !important;
             }
@@ -1856,10 +2202,22 @@
 
             .print-doc-meta {
                 display: flex;
+                flex-wrap: wrap;
+                gap: 0.35rem 1.25rem;
                 justify-content: space-between;
-                margin-top: 0.4rem;
+                margin-top: 0.45rem;
                 font-size: 9.5pt;
                 color: #334155;
+            }
+
+            .print-doc-notes {
+                margin-top: 0.5rem;
+                padding: 0.45rem 0.65rem;
+                background: #f8fafc !important;
+                border-left: 3px solid #1d4ed8;
+                font-size: 9pt;
+                color: #334155;
+                white-space: pre-wrap;
             }
 
             .budget-kpi-card {
@@ -1868,6 +2226,10 @@
                 border: 1.5px solid #0f2942;
                 box-shadow: none;
                 page-break-inside: avoid;
+            }
+
+            .kpi-progress-bar {
+                background: #e2e8f0 !important;
             }
 
             .kpi-label, .kpi-breakdown-pills, .kpi-total-value {
@@ -1907,6 +2269,10 @@
            14. RESPONSIVIDADE
            ========================================================= */
         @media (max-width: 1120px) {
+            body.has-mobile-fab {
+                padding-bottom: 5.5rem;
+            }
+
             .workspace {
                 grid-template-columns: minmax(0, 1fr);
             }
@@ -1914,6 +2280,48 @@
             .budget-section {
                 position: static;
                 max-height: none;
+            }
+
+            .mobile-budget-fab {
+                position: fixed;
+                left: 0.75rem;
+                right: 0.75rem;
+                bottom: 0.75rem;
+                z-index: 950;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.75rem;
+                background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-navy-2) 100%);
+                color: #ffffff;
+                padding: 0.65rem 0.9rem;
+                border-radius: var(--radius-md);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                box-shadow: var(--shadow-lg);
+                transition: transform 0.22s ease, opacity 0.22s ease;
+            }
+
+            .mobile-budget-fab.hidden-fab {
+                display: none !important;
+            }
+
+            .mobile-fab-info {
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
+            }
+
+            .mobile-fab-meta {
+                font-size: 0.72rem;
+                color: rgba(255, 255, 255, 0.76);
+                font-weight: 600;
+            }
+
+            .mobile-fab-total {
+                font-family: var(--font-display);
+                font-size: 1.08rem;
+                font-weight: 800;
+                color: #ffffff;
             }
         }
 
@@ -1946,7 +2354,7 @@
                 gap: 0.2rem;
             }
 
-            .form-grid-2, .form-grid-2-1, .preview-metrics-grid {
+            .form-grid-2, .form-grid-2-1, .preview-metrics-grid, .budget-meta-grid {
                 grid-template-columns: minmax(0, 1fr);
             }
 
@@ -2032,7 +2440,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                     </svg>
                     Múltiplos Imóveis
-                    <span class="nav-badge-new">Novo</span>
+                    <span class="tab-count-badge" id="badge-multiplos">2</span>
                 </button>
                 <button class="tab-link" data-tab="tab-fixo" type="button">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -2045,6 +2453,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
                     </svg>
                     Inventário &amp; Partilha
+                    <span class="tab-count-badge" id="badge-inventario">1</span>
                 </button>
                 <button class="tab-link" data-tab="tab-incra" type="button">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -2104,8 +2513,22 @@
                     <div class="form-section-box">
                         <div class="form-section-title">Dados do Ato</div>
                         <div class="form-group">
-                            <label for="ato-variavel">Tipo de Ato</label>
-                            <select id="ato-variavel"></select>
+                            <label>Tipo de Ato</label>
+                            <div class="variavel-act-pills" id="variavel-quick-chips" role="group" aria-label="Selecione o tipo de ato">
+                                <button type="button" class="act-choice-btn" data-act-key="notas_escritura_valor" aria-pressed="false">
+                                    <span>Escritura c/ Valor</span>
+                                    <small>Notas (205b)</small>
+                                </button>
+                                <button type="button" class="act-choice-btn" data-act-key="imoveis_registro_valor" aria-pressed="false">
+                                    <span>Registro c/ Valor</span>
+                                    <small>Imóveis (302a)</small>
+                                </button>
+                                <button type="button" class="act-choice-btn" data-act-key="imoveis_averbacao_valor" aria-pressed="false">
+                                    <span>Averbação c/ Valor</span>
+                                    <small>Imóveis / CUB (303b)</small>
+                                </button>
+                            </div>
+                            <input type="hidden" id="ato-variavel" value="">
                         </div>
                         <div class="form-group">
                             <label for="descricao-variavel">Identificação do Ato / Imóvel (Opcional)</label>
@@ -2397,6 +2820,17 @@
                     <div class="form-section-box">
                         <div class="form-group">
                             <label for="ato-fixo">Tipo de Ato</label>
+                            <div class="quick-filter-row" id="fixo-quick-chips" aria-label="Filtros rápidos de atos fixos">
+                                <button type="button" class="filter-chip active" data-filter="all">Todos</button>
+                                <button type="button" class="filter-chip" data-filter="firma">Firma</button>
+                                <button type="button" class="filter-chip" data-filter="autenticacao">Autenticação</button>
+                                <button type="button" class="filter-chip" data-filter="procuracao">Procuração</button>
+                                <button type="button" class="filter-chip" data-filter="certidao">Certidão</button>
+                                <button type="button" class="filter-chip" data-filter="averbacao">Averbação / Matrícula</button>
+                                <button type="button" class="filter-chip" data-filter="notas">Só Notas</button>
+                                <button type="button" class="filter-chip" data-filter="imoveis">Só Imóveis</button>
+                                <span id="fixo-match-count" class="filter-match-count">18 atos</span>
+                            </div>
                             <select id="ato-fixo"></select>
                         </div>
                         <div class="form-group">
@@ -2473,15 +2907,23 @@
                                         <option value="sim">Sim</option>
                                     </select>
                                 </div>
-                                <div class="form-group" style="margin-bottom: 0;">
-                                    <label for="inventory-heir-count">Qtd. Herdeiros (nesta classe)</label>
+                                <div class="form-group" id="inventory-heir-count-group" style="margin-bottom: 0;">
+                                    <label for="inventory-heir-count" id="inventory-heir-count-label">Qtd. Herdeiros (nesta classe)</label>
                                     <input type="number" id="inventory-heir-count" class="stepper" value="1" min="1">
+                                    <span id="inventory-heir-count-hint" style="display: none; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.25rem;"></span>
                                 </div>
                             </div>
 
                             <div id="inventory-spouse-heir-option" class="form-group checkbox-group" style="display: none; margin-bottom: 0.9rem;">
                                 <input type="checkbox" id="inventory-spouse-is-heir">
                                 <label for="inventory-spouse-is-heir">Cônjuge concorre na herança (além da meação)?</label>
+                            </div>
+
+                            <div id="inventory-spouse-class-note" class="callout callout-info" style="display: none; margin-bottom: 0.9rem;">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <div id="inventory-spouse-class-note-text"></div>
                             </div>
 
                             <div style="border-top: 1px dashed var(--border-strong); padding-top: 0.85rem;">
@@ -2500,6 +2942,10 @@
                                             <label for="inventory-manual-heirs-pct">Herdeiros (Total %)</label>
                                             <input type="number" id="inventory-manual-heirs-pct" value="100" min="0" max="100" step="0.01">
                                         </div>
+                                    </div>
+                                    <div id="inventory-manual-pct-status" class="manual-pct-status valid">
+                                        <span id="inventory-manual-pct-text">Soma: 100,00% ✓</span>
+                                        <button type="button" id="inventory-balance-pct-btn" class="filter-chip" style="display: none;">Completar para 100%</button>
                                     </div>
                                 </div>
                             </div>
@@ -2709,12 +3155,6 @@
                     </div>
 
                     <div class="budget-toolbar">
-                        <button id="copy-whatsapp-button" class="btn btn-whatsapp btn-sm" type="button" style="display: none;" title="Copiar resumo formatado para WhatsApp">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                            </svg>
-                            WhatsApp
-                        </button>
                         <button id="print-button" class="btn btn-secondary btn-sm" type="button" style="display: none;" title="Imprimir ou Salvar PDF">
                             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
@@ -2740,19 +3180,54 @@
                     <input type="file" id="import-file-input" accept=".tjrocalc,.json" style="display: none;">
                 </div>
 
-                <!-- Responsável -->
-                <div class="budgeter-row no-print" id="budgeter-name-group">
-                    <label for="budgeter-name">Orçamento por:</label>
-                    <input type="text" id="budgeter-name" placeholder="Seu nome ou escritório (aparece na impressão e WhatsApp)">
+                <!-- Múltiplos Orçamentos Salvos -->
+                <div class="saved-budgets-bar no-print" aria-label="Orçamentos salvos localmente">
+                    <select id="saved-budgets-select" title="Alternar entre orçamentos salvos"></select>
+                    <div class="saved-budgets-actions">
+                        <button id="new-budget-btn" class="btn btn-secondary btn-sm" type="button" title="Criar novo orçamento em branco">+ Novo</button>
+                        <button id="rename-budget-btn" class="btn-icon" type="button" title="Renomear orçamento atual">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                            </svg>
+                        </button>
+                        <button id="duplicate-budget-btn" class="btn-icon" type="button" title="Duplicar orçamento atual">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                        </button>
+                        <button id="delete-budget-btn" class="btn-icon danger" type="button" title="Excluir orçamento salvo">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Responsável / Cliente / Observações -->
+                <div class="budget-meta-grid no-print">
+                    <div class="budgeter-row" id="budgeter-name-group">
+                        <label for="budgeter-name">Por:</label>
+                        <input type="text" id="budgeter-name" placeholder="Seu nome / escritório">
+                    </div>
+                    <div class="budgeter-row" id="budget-client-group">
+                        <label for="budget-client-name">Cliente:</label>
+                        <input type="text" id="budget-client-name" placeholder="Nome / protocolo (opcional)">
+                    </div>
+                    <div class="budgeter-row full-span" id="budget-notes-group">
+                        <label for="budget-notes">Obs.:</label>
+                        <input type="text" id="budget-notes" placeholder="Observações na impressão (opcional)">
+                    </div>
                 </div>
 
                 <!-- Cabeçalho Exclusivo de Impressão -->
                 <div id="print-header-info">
                     <div class="print-doc-title">ESTIMATIVA DE CUSTAS EXTRAJUDICIAIS &amp; TRIBUTOS — TJRO (2026)</div>
                     <div class="print-doc-meta">
+                        <span id="print-client-name-wrap" style="display: none;"><strong>Cliente: </strong><span id="print-client-name"></span></span>
                         <span><strong id="print-budgeter-name-label" style="display: none;">Orçamento por: </strong><span id="print-budgeter-name"></span></span>
                         <span><strong>Data de Emissão: </strong><span id="print-date"></span></span>
                     </div>
+                    <div id="print-budget-notes" class="print-doc-notes" style="display: none;"></div>
                 </div>
 
                 <!-- KPI Resumo Executivo -->
@@ -2768,8 +3243,17 @@
         </main>
     </div>
 
+    <!-- Floating Summary Bar Mobile (<1120px) -->
+    <div id="mobile-budget-fab" class="mobile-budget-fab no-print hidden-fab" aria-live="polite">
+        <div class="mobile-fab-info">
+            <span class="mobile-fab-meta" id="mobile-fab-count">0 itens no orçamento</span>
+            <span class="mobile-fab-total num-tabular" id="mobile-fab-total">R$ 0,00</span>
+        </div>
+        <button type="button" id="mobile-fab-scroll-btn" class="btn btn-primary btn-sm">Ver Orçamento ↓</button>
+    </div>
+
     <footer class="app-footer no-print">
-        <p>Ferramenta de simulação baseada na Tabela de Custas Extrajudiciais do TJRO (2026), Relatório RAMT INCRA/RO e Lei Estadual nº 959/00. Desenvolvido por <strong>Richer Della Torre</strong>.</p>
+        <p>Ferramenta de simulação baseada na Tabela de Custas Extrajudiciais do TJRO (2026), Relatório RAMT INCRA/RO e Lei Estadual nº 959/00. Desenvolvido por <strong class="author-highlight">Richer Della Torre</strong>.</p>
     </footer>
 
     <!-- =========================================================
@@ -2798,7 +3282,7 @@
                 <h4>Editar Lançamento</h4>
                 <button type="button" class="btn-icon modal-close-x" data-close-modal="edit-item-modal-container">✕</button>
             </div>
-            <p class="modal-subtitle">Altere os textos de exibição do item. Os valores calculados serão mantidos.</p>
+            <p class="modal-subtitle">Personalize a descrição e identificação exibidas no orçamento.</p>
             <input type="hidden" id="edit-item-id-hidden">
             <div class="form-group">
                 <label for="edit-item-name">Descrição Principal</label>
@@ -2808,9 +3292,39 @@
                 <label for="edit-item-identifier">Identificação / Rótulo (Opcional)</label>
                 <input type="text" id="edit-item-identifier">
             </div>
+            <div class="form-group" id="edit-item-value-group" style="display: none;">
+                <label for="edit-item-value">Valor Manual (R$)</label>
+                <div class="currency-input-wrap">
+                    <span class="currency-prefix">R$</span>
+                    <input type="text" id="edit-item-value" class="currency-input" inputmode="decimal">
+                    <button type="button" class="btn-clear-input" title="Limpar">✕</button>
+                </div>
+            </div>
+            <p id="edit-item-table-hint" style="display: none; font-size: 0.78rem; color: var(--text-muted); margin-top: -0.35rem; margin-bottom: 0.9rem;">
+                Atos calculados pela tabela TJRO ou tributos possuem valor vinculado à base legal. Apenas itens de Serviço Manual permitem edição direta do valor.
+            </p>
             <div class="modal-actions">
                 <button id="edit-item-cancel-btn" class="btn btn-secondary" type="button">Cancelar</button>
                 <button id="edit-item-save-btn" class="btn btn-success" type="button">Salvar Alterações</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rename Budget Modal -->
+    <div id="rename-budget-modal" class="modal-overlay no-print" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h4>Nome do Orçamento Salvo</h4>
+                <button type="button" class="btn-icon modal-close-x" data-close-modal="rename-budget-modal">✕</button>
+            </div>
+            <p class="modal-subtitle">Escolha um título fácil de localizar no histórico local (ex: Escritura Lote 12 · Maria).</p>
+            <div class="form-group">
+                <label for="rename-budget-input">Título do Orçamento</label>
+                <input type="text" id="rename-budget-input" placeholder="Ex: Orçamento Principal">
+            </div>
+            <div class="modal-actions">
+                <button id="rename-budget-cancel-btn" class="btn btn-secondary" type="button">Cancelar</button>
+                <button id="rename-budget-save-btn" class="btn btn-primary" type="button">Salvar Título</button>
             </div>
         </div>
     </div>
@@ -2900,10 +3414,10 @@
                     <li><strong>IV -</strong> Valor da avaliação fiscal utilizado para recolhimento do ITBI ou ITCMD.</li>
                 </ul>
 
-                <h5>Orçamento, Impressão e WhatsApp</h5>
+                <h5>Orçamento e Impressão</h5>
                 <ul>
                     <li>Seu orçamento é salvo automaticamente no navegador (<code>localStorage</code>).</li>
-                    <li>Use <strong>WhatsApp</strong> para copiar um resumo formatado pronto para enviar ao cliente, ou <strong>Exportar</strong> para gerar um arquivo <code>.tjrocalc</code> reutilizável.</li>
+                    <li>Use <strong>Imprimir</strong> para gerar PDF detalhado ou resumido, ou <strong>Exportar</strong> para criar um arquivo <code>.tjrocalc</code> reutilizável.</li>
                 </ul>
             </div>
             <div class="modal-actions">
@@ -3265,17 +3779,55 @@
             const ITCMD_BRACKET_1 = 1250 * UPF_2025;
             const ITCMD_BRACKET_2 = 6170 * UPF_2025;
             const STORAGE_KEY_BUDGET = 'custascart_tjro_budget_v2';
+            const STORAGE_KEY_BUDGETS = 'custascart_tjro_budgets_v3';
             const STORAGE_KEY_THEME = 'custascart_tjro_theme_v2';
 
             // =========================================================
             // 2. ESTADO DA APLICAÇÃO
             // =========================================================
             let budgetItems = [];
+            let savedBudgets = [];
+            let activeBudgetId = null;
+            let budgetIdSequence = 1;
             let inventoryAssetCounter = 0;
             let multiPropertyCounter = 0;
             let batchSequence = 1;
+            let nextBudgetIdSeed = Date.now();
+            let openDetailsIds = new Set();
+            let recentlyHighlightedIds = new Set();
+            let draggedItemIndex = null;
+            let budgetSectionInView = true;
             let currentRankingAlternatives = [];
             let currentRankingFilter = 'all';
+
+            const generateBudgetItemId = () => {
+                const now = Date.now();
+                if (now > nextBudgetIdSeed) nextBudgetIdSeed = now;
+                else nextBudgetIdSeed += 1;
+                return nextBudgetIdSeed;
+            };
+
+            const ensureUniqueBudgetIds = (items) => {
+                if (!Array.isArray(items)) return [];
+                const seen = new Set();
+                items.forEach(item => {
+                    if (!item || typeof item !== 'object') return;
+                    let numId = Number(item.id);
+                    if (!Number.isFinite(numId) || numId <= 0 || seen.has(numId)) {
+                        numId = generateBudgetItemId();
+                    }
+                    seen.add(numId);
+                    item.id = numId;
+                    if (numId >= nextBudgetIdSeed) nextBudgetIdSeed = numId + 1;
+                });
+                return items;
+            };
+
+            const normalizeSearchText = (str) =>
+                String(str || '')
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '');
 
             // =========================================================
             // 3. UTILITÁRIOS E FORMATAÇÃO
@@ -3350,17 +3902,39 @@
             // 4. TOASTS, MODAIS E CLIPBOARD
             // =========================================================
             const toastContainer = document.getElementById('toast-container');
-            const showToast = (message, type = 'info', duration = 3200) => {
+            const showToast = (message, type = 'info', duration = 3200, action = null) => {
                 const toast = document.createElement('div');
                 toast.className = `toast toast-${type}`;
-                toast.textContent = message;
-                toastContainer.appendChild(toast);
-                setTimeout(() => {
+
+                const msgSpan = document.createElement('span');
+                msgSpan.className = 'toast-message';
+                msgSpan.textContent = message;
+                toast.appendChild(msgSpan);
+
+                let dismissed = false;
+                const dismissToast = () => {
+                    if (dismissed) return;
+                    dismissed = true;
                     toast.style.opacity = '0';
                     toast.style.transform = 'translateY(6px)';
                     toast.style.transition = 'all 0.2s ease';
                     setTimeout(() => toast.remove(), 220);
-                }, duration);
+                };
+
+                if (action && typeof action.onClick === 'function') {
+                    const actionBtn = document.createElement('button');
+                    actionBtn.type = 'button';
+                    actionBtn.className = 'toast-action-btn';
+                    actionBtn.textContent = action.label || 'Desfazer';
+                    actionBtn.addEventListener('click', () => {
+                        action.onClick();
+                        dismissToast();
+                    });
+                    toast.appendChild(actionBtn);
+                }
+
+                toastContainer.appendChild(toast);
+                setTimeout(dismissToast, duration);
             };
 
             const openModal = (id) => {
@@ -3372,9 +3946,12 @@
                 if (el) el.classList.remove('show');
             };
 
+            let activeConfirmCleanup = null;
             const confirmAction = ({ title = 'Confirmar Ação', message = '', confirmText = 'Confirmar', danger = true }) => {
+                if (typeof activeConfirmCleanup === 'function') {
+                    activeConfirmCleanup(false);
+                }
                 return new Promise((resolve) => {
-                    const modal = document.getElementById('confirm-modal-container');
                     const titleEl = document.getElementById('confirm-modal-title');
                     const msgEl = document.getElementById('confirm-modal-message');
                     const okBtn = document.getElementById('confirm-modal-ok');
@@ -3387,6 +3964,7 @@
                     okBtn.className = `btn ${danger ? 'btn-danger' : 'btn-primary'}`;
 
                     const cleanup = (result) => {
+                        if (activeConfirmCleanup === cleanup) activeConfirmCleanup = null;
                         closeModal('confirm-modal-container');
                         okBtn.removeEventListener('click', onOk);
                         cancelBtn.removeEventListener('click', onCancel);
@@ -3396,34 +3974,12 @@
                     const onOk = () => cleanup(true);
                     const onCancel = () => cleanup(false);
 
+                    activeConfirmCleanup = cleanup;
                     okBtn.addEventListener('click', onOk);
                     cancelBtn.addEventListener('click', onCancel);
                     closeX.addEventListener('click', onCancel);
                     openModal('confirm-modal-container');
                 });
-            };
-
-            const copyTextToClipboard = async (text) => {
-                if (navigator.clipboard && window.isSecureContext) {
-                    try {
-                        await navigator.clipboard.writeText(text);
-                        return true;
-                    } catch (_) { /* fallback */ }
-                }
-                const textarea = document.createElement('textarea');
-                textarea.value = text;
-                textarea.style.position = 'fixed';
-                textarea.style.opacity = '0';
-                document.body.appendChild(textarea);
-                textarea.select();
-                let ok = false;
-                try {
-                    ok = document.execCommand('copy');
-                } catch (_) {
-                    ok = false;
-                }
-                document.body.removeChild(textarea);
-                return ok;
             };
 
             // =========================================================
@@ -3453,39 +4009,192 @@
             };
 
             // =========================================================
-            // 6. PERSISTÊNCIA (LOCALSTORAGE) & TEMA
+            // 6. PERSISTÊNCIA (LOCALSTORAGE), MÚLTIPLOS ORÇAMENTOS & TEMA
             // =========================================================
             const budgeterNameInput = document.getElementById('budgeter-name');
+            const budgetClientInput = document.getElementById('budget-client-name');
+            const budgetNotesInput = document.getElementById('budget-notes');
             const printBudgeterNameLabel = document.getElementById('print-budgeter-name-label');
             const printBudgeterNameSpan = document.getElementById('print-budgeter-name');
+            const printClientNameWrap = document.getElementById('print-client-name-wrap');
+            const printClientNameSpan = document.getElementById('print-client-name');
+            const printBudgetNotesDiv = document.getElementById('print-budget-notes');
             const printDateSpan = document.getElementById('print-date');
+            const savedBudgetsSelect = document.getElementById('saved-budgets-select');
+            const mobileBudgetFab = document.getElementById('mobile-budget-fab');
+            const mobileFabCount = document.getElementById('mobile-fab-count');
+            const mobileFabTotal = document.getElementById('mobile-fab-total');
 
             const syncBudgeterNameToPrint = () => {
                 const name = budgeterNameInput.value.trim();
+                const client = budgetClientInput.value.trim();
+                const notes = budgetNotesInput.value.trim();
+
                 printBudgeterNameSpan.textContent = name;
                 printBudgeterNameLabel.style.display = name ? 'inline' : 'none';
+
+                printClientNameSpan.textContent = client;
+                printClientNameWrap.style.display = client ? 'inline' : 'none';
+
+                if (notes) {
+                    printBudgetNotesDiv.textContent = `Observações: ${notes}`;
+                    printBudgetNotesDiv.style.display = 'block';
+                } else {
+                    printBudgetNotesDiv.textContent = '';
+                    printBudgetNotesDiv.style.display = 'none';
+                }
+            };
+
+            const createBudgetRecord = (title = 'Orçamento Principal', overrides = {}) => ({
+                id: `b-${budgetIdSequence++}`,
+                title,
+                budgeterName: '',
+                clientName: '',
+                notes: '',
+                batchSequence: 1,
+                items: [],
+                updatedAt: new Date().toISOString(),
+                ...overrides
+            });
+
+            const getActiveBudgetRecord = () =>
+                savedBudgets.find(b => b.id === activeBudgetId) || null;
+
+            const syncActiveBudgetFields = () => {
+                const rec = getActiveBudgetRecord();
+                if (!rec) return;
+                rec.items = budgetItems;
+                rec.budgeterName = budgeterNameInput.value.trim();
+                rec.clientName = budgetClientInput.value.trim();
+                rec.notes = budgetNotesInput.value.trim();
+                rec.batchSequence = batchSequence;
+                rec.updatedAt = new Date().toISOString();
+            };
+
+            const applyActiveBudgetToUI = (rec) => {
+                if (!rec) return;
+                budgetItems = ensureUniqueBudgetIds(Array.isArray(rec.items) ? rec.items : []);
+                budgeterNameInput.value = rec.budgeterName || '';
+                budgetClientInput.value = rec.clientName || '';
+                budgetNotesInput.value = rec.notes || '';
+                batchSequence = (typeof rec.batchSequence === 'number' && rec.batchSequence > 0) ? rec.batchSequence : 1;
+                openDetailsIds.clear();
+                syncBudgeterNameToPrint();
+            };
+
+            const renderSavedBudgetsSelect = () => {
+                if (!savedBudgetsSelect) return;
+                savedBudgetsSelect.innerHTML = '';
+                savedBudgets.forEach(rec => {
+                    const opt = document.createElement('option');
+                    opt.value = rec.id;
+                    const count = Array.isArray(rec.items) ? rec.items.length : 0;
+                    const sum = (rec.items || []).reduce((acc, it) => acc + (it.costs?.subtotal || 0), 0);
+                    const labelSuffix = count > 0
+                        ? ` (${count} ${count === 1 ? 'item' : 'itens'} · ${formatCurrency(sum)})`
+                        : ' (vazio)';
+                    const clientHint = rec.clientName && !rec.title.includes(rec.clientName) ? ` — ${rec.clientName}` : '';
+                    opt.textContent = `${rec.title}${clientHint}${labelSuffix}`;
+                    savedBudgetsSelect.appendChild(opt);
+                });
+                savedBudgetsSelect.value = activeBudgetId;
+            };
+
+            const updateMobileFab = (grandTotal = null) => {
+                if (!mobileBudgetFab) return;
+                const count = budgetItems.length;
+                if (count === 0) {
+                    mobileBudgetFab.classList.add('hidden-fab');
+                    document.body.classList.remove('has-mobile-fab');
+                    return;
+                }
+                const total = grandTotal !== null
+                    ? grandTotal
+                    : budgetItems.reduce((acc, it) => acc + (it.costs?.subtotal || 0), 0);
+                mobileFabCount.textContent = `${count} ${count === 1 ? 'item' : 'itens'} no orçamento`;
+                mobileFabTotal.textContent = formatCurrency(total);
+
+                const shouldShow = !budgetSectionInView;
+                mobileBudgetFab.classList.toggle('hidden-fab', !shouldShow);
+                document.body.classList.toggle('has-mobile-fab', shouldShow);
             };
 
             const saveStateToStorage = () => {
                 try {
-                    localStorage.setItem(STORAGE_KEY_BUDGET, JSON.stringify({
-                        budgetItems,
-                        budgeterName: budgeterNameInput.value.trim(),
-                        batchSequence
+                    if (savedBudgets.length === 0) {
+                        const initial = createBudgetRecord('Orçamento Principal', {
+                            items: budgetItems,
+                            budgeterName: budgeterNameInput.value.trim(),
+                            clientName: budgetClientInput.value.trim(),
+                            notes: budgetNotesInput.value.trim(),
+                            batchSequence
+                        });
+                        savedBudgets = [initial];
+                        activeBudgetId = initial.id;
+                    } else {
+                        syncActiveBudgetFields();
+                    }
+
+                    renderSavedBudgetsSelect();
+                    localStorage.setItem(STORAGE_KEY_BUDGETS, JSON.stringify({
+                        activeBudgetId,
+                        sequence: budgetIdSequence,
+                        budgets: savedBudgets
                     }));
                 } catch (_) { /* ignore storage quota errors */ }
             };
 
             const loadStateFromStorage = () => {
                 try {
-                    const raw = localStorage.getItem(STORAGE_KEY_BUDGET);
-                    if (!raw) return;
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed.budgetItems)) budgetItems = parsed.budgetItems;
-                    if (typeof parsed.budgeterName === 'string') budgeterNameInput.value = parsed.budgeterName;
-                    if (typeof parsed.batchSequence === 'number' && parsed.batchSequence > 0) batchSequence = parsed.batchSequence;
-                    syncBudgeterNameToPrint();
+                    const rawV3 = localStorage.getItem(STORAGE_KEY_BUDGETS);
+                    if (rawV3) {
+                        const parsed = JSON.parse(rawV3);
+                        if (typeof parsed.sequence === 'number' && parsed.sequence > 0) {
+                            budgetIdSequence = parsed.sequence;
+                        }
+                        if (Array.isArray(parsed.budgets) && parsed.budgets.length > 0) {
+                            savedBudgets = parsed.budgets.map(b => ({
+                                ...createBudgetRecord(b.title || 'Orçamento'),
+                                ...b,
+                                items: ensureUniqueBudgetIds(Array.isArray(b.items) ? b.items : [])
+                            }));
+                            activeBudgetId = savedBudgets.some(b => b.id === parsed.activeBudgetId)
+                                ? parsed.activeBudgetId
+                                : savedBudgets[0].id;
+                            const maxNum = savedBudgets.reduce((mx, b) => {
+                                const m = String(b.id || '').match(/^b-(\d+)$/);
+                                return m ? Math.max(mx, parseInt(m[1], 10)) : mx;
+                            }, 0);
+                            if (maxNum >= budgetIdSequence) budgetIdSequence = maxNum + 1;
+                            applyActiveBudgetToUI(getActiveBudgetRecord());
+                            renderSavedBudgetsSelect();
+                            return budgetItems.length > 0;
+                        }
+                    }
+
+                    // Migração automática do formato legado v2
+                    const rawV2 = localStorage.getItem(STORAGE_KEY_BUDGET);
+                    if (rawV2) {
+                        const parsedV2 = JSON.parse(rawV2);
+                        const migrated = createBudgetRecord('Orçamento Principal', {
+                            items: ensureUniqueBudgetIds(Array.isArray(parsedV2.budgetItems) ? parsedV2.budgetItems : []),
+                            budgeterName: typeof parsedV2.budgeterName === 'string' ? parsedV2.budgeterName : '',
+                            batchSequence: (typeof parsedV2.batchSequence === 'number' && parsedV2.batchSequence > 0) ? parsedV2.batchSequence : 1
+                        });
+                        savedBudgets = [migrated];
+                        activeBudgetId = migrated.id;
+                        applyActiveBudgetToUI(migrated);
+                        renderSavedBudgetsSelect();
+                        return budgetItems.length > 0;
+                    }
                 } catch (_) { /* ignore corrupt storage */ }
+
+                const defRec = createBudgetRecord('Orçamento Principal');
+                savedBudgets = [defRec];
+                activeBudgetId = defRec.id;
+                applyActiveBudgetToUI(defRec);
+                renderSavedBudgetsSelect();
+                return false;
             };
 
             const applyTheme = (theme) => {
@@ -3555,7 +4264,8 @@
                 const stepBtn = e.target.closest('.btn-stepper');
                 if (stepBtn) {
                     const wrapper = stepBtn.closest('.stepper-wrapper');
-                    const input = wrapper.querySelector('input[type="number"]');
+                    const input = wrapper ? wrapper.querySelector('input[type="number"]') : null;
+                    if (!input || input.disabled) return;
                     const isPlus = stepBtn.classList.contains('btn-stepper-plus');
                     const step = parseFloat(input.step) || 1;
                     const min = input.hasAttribute('min') ? parseFloat(input.min) : -Infinity;
@@ -3583,7 +4293,6 @@
             const budgetItemsContainer = document.getElementById('budget-items-container');
             const budgetSummaryContainer = document.getElementById('budget-summary-container');
             const budgetCountBadge = document.getElementById('budget-count-badge');
-            const copyWhatsappBtn = document.getElementById('copy-whatsapp-button');
             const printButton = document.getElementById('print-button');
             const exportBudgetButton = document.getElementById('export-budget-button');
             const clearBudgetButton = document.getElementById('clear-budget-button');
@@ -3620,12 +4329,14 @@
                 `;
             };
 
-            const renderBudgetItemCard = (item) => {
+            const renderBudgetItemCard = (item, index = 0, totalCount = 1) => {
                 const catKey = getItemCategory(item);
                 const meta = categoryMeta[catKey] || categoryMeta.manual;
                 const hasStandardDetails = item.type !== 'itbi' && item.type !== 'manual' && item.type !== 'itcmd';
                 const hasCustomDetails = Array.isArray(item.details) && item.details.length > 0;
                 const hasDetails = hasStandardDetails || hasCustomDetails;
+                const isOpen = hasDetails && openDetailsIds.has(item.id);
+                const isHighlighted = recentlyHighlightedIds.has(item.id);
 
                 let tagsHtml = `<span class="item-tag ${meta.tagCss}">${meta.label}</span>`;
                 if (item.identifier) tagsHtml += `<span class="item-tag tag-identifier">${escapeHtml(item.identifier)}</span>`;
@@ -3655,7 +4366,7 @@
                 }
 
                 return `
-                    <div class="budget-item-card ${meta.css}" data-id="${item.id}">
+                    <div class="budget-item-card ${meta.css}${isHighlighted ? ' card-highlight' : ''}" data-id="${item.id}" data-index="${index}" draggable="true">
                         <div class="budget-item-main">
                             <div class="budget-item-info">
                                 <div class="budget-item-title">${escapeHtml(item.name)}</div>
@@ -3665,14 +4376,38 @@
                             <div class="budget-item-right">
                                 <div class="budget-item-value num-tabular">${formatCurrency(item.costs.subtotal)}</div>
                                 <div class="budget-item-actions no-print">
+                                    ${totalCount > 1 ? `
+                                        <span class="drag-handle" title="Arrastar para reordenar" aria-label="Arrastar para reordenar">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                                                <circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/>
+                                                <circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/>
+                                                <circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/>
+                                            </svg>
+                                        </span>
+                                        <button class="btn-icon move-up-btn" type="button" title="Mover para cima" ${index === 0 ? 'disabled' : ''}>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+                                            </svg>
+                                        </button>
+                                        <button class="btn-icon move-down-btn" type="button" title="Mover para baixo" ${index === totalCount - 1 ? 'disabled' : ''}>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                                            </svg>
+                                        </button>
+                                    ` : ''}
+                                    <button class="btn-icon duplicate-btn" type="button" title="Duplicar item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                        </svg>
+                                    </button>
                                     ${hasDetails ? `
-                                        <button class="btn-icon details-toggle-btn" type="button" title="Ver detalhamento">
+                                        <button class="btn-icon details-toggle-btn" type="button" title="Ver detalhamento" aria-expanded="${isOpen ? 'true' : 'false'}">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                                             </svg>
                                         </button>
                                     ` : ''}
-                                    <button class="btn-icon edit-btn" type="button" title="Editar descrição">
+                                    <button class="btn-icon edit-btn" type="button" title="Editar lançamento">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                                         </svg>
@@ -3686,7 +4421,7 @@
                             </div>
                         </div>
                         ${hasDetails ? `
-                            <div class="budget-item-details has-details" data-details-for="${item.id}">
+                            <div class="budget-item-details has-details${isOpen ? ' open' : ''}" data-details-for="${item.id}">
                                 <table class="details-table"><tbody>${detailsRowsHtml}</tbody></table>
                             </div>
                         ` : ''}
@@ -3698,7 +4433,7 @@
                 const count = budgetItems.length;
                 budgetCountBadge.textContent = count === 1 ? '1 item' : `${count} itens`;
 
-                const actionButtons = [copyWhatsappBtn, printButton, exportBudgetButton, clearBudgetButton];
+                const actionButtons = [printButton, exportBudgetButton, clearBudgetButton];
                 actionButtons.forEach(btn => {
                     btn.style.display = count > 0 ? 'inline-flex' : 'none';
                 });
@@ -3713,9 +4448,15 @@
                                 </svg>
                             </div>
                             <h3>Seu orçamento está vazio</h3>
-                            <p>Escolha um módulo à esquerda para adicionar escrituras, registros, múltiplos imóveis, inventário ou tributos.</p>
+                            <p>Escolha um módulo à esquerda ou comece por um dos atalhos abaixo:</p>
+                            <div class="budget-empty-shortcuts">
+                                <button type="button" class="empty-shortcut-btn" data-jump-tab="tab-variavel">+ Ato Individual</button>
+                                <button type="button" class="empty-shortcut-btn" data-jump-tab="tab-multiplos">+ Múltiplos Imóveis</button>
+                                <button type="button" class="empty-shortcut-btn" data-jump-tab="tab-fixo">+ Atos Fixos</button>
+                            </div>
                         </div>
                     `;
+                    updateMobileFab(0);
                     saveStateToStorage();
                     return;
                 }
@@ -3758,7 +4499,7 @@
                 // Render items preserving order, inserting batch headers when items share a batchId
                 let listHtml = '';
                 let lastBatchId = null;
-                budgetItems.forEach(item => {
+                budgetItems.forEach((item, idx) => {
                     if (item.batchId && item.batchId !== lastBatchId) {
                         listHtml += `
                             <div class="budget-batch-header">
@@ -3770,15 +4511,45 @@
                     } else if (!item.batchId) {
                         lastBatchId = null;
                     }
-                    listHtml += renderBudgetItemCard(item);
+                    listHtml += renderBudgetItemCard(item, idx, count);
                 });
 
                 budgetItemsContainer.innerHTML = listHtml;
+                updateMobileFab(grandTotal);
                 saveStateToStorage();
+                if (recentlyHighlightedIds.size > 0) {
+                    setTimeout(() => recentlyHighlightedIds.clear(), 1400);
+                }
+            };
+
+            const restoreBudgetSnapshots = (snapshots, targetBudgetId) => {
+                if (!Array.isArray(snapshots) || snapshots.length === 0) return;
+                if (targetBudgetId && targetBudgetId !== activeBudgetId) {
+                    const exists = savedBudgets.some(b => b.id === targetBudgetId);
+                    if (exists) {
+                        syncActiveBudgetFields();
+                        activeBudgetId = targetBudgetId;
+                        applyActiveBudgetToUI(getActiveBudgetRecord());
+                    }
+                }
+                const sorted = [...snapshots].sort((a, b) => a.index - b.index);
+                sorted.forEach(entry => {
+                    const insertAt = Math.max(0, Math.min(entry.index, budgetItems.length));
+                    const restored = entry.item;
+                    if (budgetItems.some(it => it.id === restored.id)) {
+                        restored.id = generateBudgetItemId();
+                    }
+                    budgetItems.splice(insertAt, 0, restored);
+                    recentlyHighlightedIds.add(restored.id);
+                });
+                renderBudget();
+                showToast('Remoção desfeita.', 'success', 2400);
             };
 
             const addMultipleItemsToBudget = (items) => {
                 if (!items || items.length === 0) return;
+                ensureUniqueBudgetIds(items);
+                items.forEach(it => recentlyHighlightedIds.add(it.id));
                 budgetItems.push(...items);
                 renderBudget();
                 showToast(
@@ -3787,23 +4558,67 @@
                 );
             };
 
+            const moveBudgetItem = (fromIndex, toIndex) => {
+                if (
+                    fromIndex < 0 || fromIndex >= budgetItems.length ||
+                    toIndex < 0 || toIndex >= budgetItems.length ||
+                    fromIndex === toIndex
+                ) return;
+                const [moved] = budgetItems.splice(fromIndex, 1);
+                budgetItems.splice(toIndex, 0, moved);
+                recentlyHighlightedIds.add(moved.id);
+                renderBudget();
+            };
+
+            const duplicateBudgetItem = (id) => {
+                const idx = budgetItems.findIndex(item => item.id === id);
+                if (idx === -1) return;
+                const orig = budgetItems[idx];
+                const clone = JSON.parse(JSON.stringify(orig));
+                clone.id = generateBudgetItemId();
+                clone.category = getItemCategory(orig);
+                clone.name = clone.name.endsWith('(Cópia)') ? clone.name : `${clone.name} (Cópia)`;
+                recentlyHighlightedIds.add(clone.id);
+                budgetItems.splice(idx + 1, 0, clone);
+                renderBudget();
+                showToast('Lançamento duplicado.', 'success', 2400);
+            };
+
             const removeItemFromBudget = (id) => {
+                const idx = budgetItems.findIndex(item => item.id === id);
+                if (idx === -1) return;
+                const snapshot = [{ index: idx, item: JSON.parse(JSON.stringify(budgetItems[idx])) }];
+                const targetBudget = activeBudgetId;
+                openDetailsIds.delete(id);
                 budgetItems = budgetItems.filter(item => item.id !== id);
                 renderBudget();
-                showToast('Item removido do orçamento.', 'info', 2200);
+                showToast('Item removido do orçamento.', 'info', 5500, {
+                    label: 'Desfazer',
+                    onClick: () => restoreBudgetSnapshots(snapshot, targetBudget)
+                });
             };
 
             const removeBatchFromBudget = async (batchId) => {
-                const count = budgetItems.filter(i => i.batchId === batchId).length;
+                const snapshots = budgetItems
+                    .map((item, index) => ({ item, index }))
+                    .filter(entry => entry.item.batchId === batchId)
+                    .map(entry => ({ index: entry.index, item: JSON.parse(JSON.stringify(entry.item)) }));
+                const count = snapshots.length;
+                if (count === 0) return;
                 const ok = await confirmAction({
                     title: 'Remover lote completo',
                     message: `Deseja remover todos os ${count} lançamentos desta operação?`,
                     confirmText: 'Sim, remover lote'
                 });
                 if (!ok) return;
+                const targetBudget = activeBudgetId;
+                snapshots.forEach(s => openDetailsIds.delete(s.item.id));
                 budgetItems = budgetItems.filter(item => item.batchId !== batchId);
                 renderBudget();
-                showToast('Lote removido do orçamento.', 'info');
+                showToast('Lote removido do orçamento.', 'info', 5500, {
+                    label: 'Desfazer',
+                    onClick: () => restoreBudgetSnapshots(snapshots, targetBudget)
+                });
             };
 
             const switchTab = (tabId) => {
@@ -3817,57 +4632,19 @@
             };
 
             // =========================================================
-            // 9. WHATSAPP, EXPORTAÇÃO E IMPORTAÇÃO
+            // 9. EXPORTAÇÃO E IMPORTAÇÃO
             // =========================================================
-            const buildWhatsAppSummary = () => {
-                const today = new Date().toLocaleDateString('pt-BR');
-                const author = budgeterNameInput.value.trim();
-                const groups = { notas: [], imoveis: [], impostos: [], manual: [] };
-                const totals = { notas: 0, imoveis: 0, impostos: 0, manual: 0 };
-
-                budgetItems.forEach(item => {
-                    const cat = getItemCategory(item);
-                    groups[cat].push(item);
-                    totals[cat] += item.costs.subtotal;
-                });
-                const grandTotal = Object.values(totals).reduce((a, b) => a + b, 0);
-
-                const lines = [
-                    '*ORÇAMENTO DE CUSTAS EXTRAJUDICIAIS - TJRO (2026)*',
-                    `Data: ${today}`
-                ];
-                if (author) lines.push(`Responsável: ${author}`);
-                lines.push('');
-
-                Object.keys(groups).forEach(cat => {
-                    if (groups[cat].length === 0) return;
-                    lines.push(`*${categoryMeta[cat].fullName.toUpperCase()}*`);
-                    groups[cat].forEach(item => {
-                        const idPart = item.identifier ? ` [${item.identifier}]` : '';
-                        lines.push(`• ${item.name}${idPart}: ${formatCurrency(item.costs.subtotal)}`);
-                    });
-                    lines.push('');
-                });
-
-                lines.push('----------------------------------');
-                Object.keys(totals).forEach(cat => {
-                    if (totals[cat] > 0) {
-                        lines.push(`${categoryMeta[cat].fullName}: ${formatCurrency(totals[cat])}`);
-                    }
-                });
-                lines.push(`*TOTAL GERAL ESTIMADO: ${formatCurrency(grandTotal)}*`);
-                lines.push('');
-                lines.push('_Simulação baseada na Tabela TJRO 2026 e Lei nº 959/00. Base de cálculo sujeita ao Art. 113 das DGE/TJRO._');
-                return lines.join('\n');
-            };
-
             const exportBudget = () => {
                 if (budgetItems.length === 0) {
                     showToast('O orçamento está vazio.', 'warning');
                     return;
                 }
+                const activeRec = getActiveBudgetRecord();
                 const payload = {
+                    title: activeRec?.title || 'Orçamento TJRO',
                     budgeterName: budgeterNameInput.value.trim(),
+                    clientName: budgetClientInput.value.trim(),
+                    notes: budgetNotesInput.value.trim(),
                     items: budgetItems,
                     createdAt: new Date().toISOString()
                 };
@@ -3875,7 +4652,7 @@
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 const date = new Date().toISOString().slice(0, 10);
-                const name = (payload.budgeterName || 'orcamento').replace(/\s+/g, '_');
+                const name = (payload.clientName || payload.budgeterName || payload.title || 'orcamento').replace(/\s+/g, '_');
                 a.href = url;
                 a.download = `orcamento-tjro-${name}_${date}.tjrocalc`;
                 document.body.appendChild(a);
@@ -3904,8 +4681,14 @@
                             });
                             if (!confirmed) return;
                         }
-                        budgetItems = imported.items;
+                        budgetItems = ensureUniqueBudgetIds(imported.items);
                         budgeterNameInput.value = imported.budgeterName || '';
+                        budgetClientInput.value = imported.clientName || '';
+                        budgetNotesInput.value = imported.notes || '';
+                        if (imported.title && getActiveBudgetRecord()) {
+                            getActiveBudgetRecord().title = imported.title;
+                        }
+                        openDetailsIds.clear();
                         syncBudgeterNameToPrint();
                         renderBudget();
                         showToast('Orçamento importado com sucesso!', 'success');
@@ -4026,10 +4809,16 @@
             };
 
             const renumberMpCards = () => {
-                mpListEl.querySelectorAll('.mp-property-card').forEach((card, index) => {
+                const cards = mpListEl.querySelectorAll('.mp-property-card');
+                cards.forEach((card, index) => {
                     const badge = card.querySelector('.mp-card-number');
                     if (badge) badge.textContent = `Imóvel #${index + 1}`;
                 });
+                const navBadge = document.getElementById('badge-multiplos');
+                if (navBadge) {
+                    navBadge.textContent = String(cards.length);
+                    navBadge.style.display = cards.length > 0 ? 'inline-flex' : 'none';
+                }
             };
 
             const computeMultiPropertiesPlan = () => {
@@ -4365,30 +5154,69 @@
 
             const { db: incraData, map: municipalityToRegionMap } = buildIncraData();
 
-            const populateSelects = () => {
-                atoVariavelSelect.innerHTML = '<option value="">-- Selecione o ato --</option>';
-                atoFixoSelect.innerHTML = '<option value="">-- Selecione o ato --</option>';
-                for (const servKey in feeTables) {
-                    const varGroup = document.createElement('optgroup');
-                    varGroup.label = feeTables[servKey].name;
-                    for (const atoKey in feeTables[servKey].atosVariaveis) {
-                        const opt = document.createElement('option');
-                        opt.value = atoKey;
-                        opt.textContent = feeTables[servKey].atosVariaveis[atoKey].name;
-                        varGroup.appendChild(opt);
-                    }
-                    atoVariavelSelect.appendChild(varGroup);
+            const matchesFixoFilter = (servKey, atoName, chipFilter) => {
+                if (!chipFilter || chipFilter === 'all') return true;
+                if (chipFilter === 'notas') return servKey === 'notas';
+                if (chipFilter === 'imoveis') return servKey === 'imoveis';
+                const norm = normalizeSearchText(atoName);
+                if (chipFilter === 'firma') return norm.includes('firma') || norm.includes('reconhecimento');
+                if (chipFilter === 'autenticacao') return norm.includes('autentica');
+                if (chipFilter === 'procuracao') return norm.includes('procuracao');
+                if (chipFilter === 'certidao') return norm.includes('certidao');
+                if (chipFilter === 'averbacao') return norm.includes('averbacao') || norm.includes('matricula') || norm.includes('prenotacao');
+                return true;
+            };
 
+            const renderFixoSelect = (chipFilter = 'all') => {
+                const prevVal = atoFixoSelect.value;
+                atoFixoSelect.innerHTML = '';
+                const placeholder = document.createElement('option');
+                placeholder.value = '';
+                placeholder.textContent = '-- Selecione o ato --';
+                atoFixoSelect.appendChild(placeholder);
+
+                let matchCount = 0;
+                let firstMatchKey = '';
+
+                for (const servKey in feeTables) {
                     const fixGroup = document.createElement('optgroup');
                     fixGroup.label = feeTables[servKey].name;
                     for (const atoKey in feeTables[servKey].atosFixos) {
-                        const opt = document.createElement('option');
-                        opt.value = atoKey;
-                        opt.textContent = feeTables[servKey].atosFixos[atoKey].name;
-                        fixGroup.appendChild(opt);
+                        const info = feeTables[servKey].atosFixos[atoKey];
+                        if (matchesFixoFilter(servKey, info.name, chipFilter)) {
+                            const opt = document.createElement('option');
+                            opt.value = atoKey;
+                            opt.textContent = info.name;
+                            fixGroup.appendChild(opt);
+                            if (!firstMatchKey) firstMatchKey = atoKey;
+                            matchCount++;
+                        }
                     }
-                    atoFixoSelect.appendChild(fixGroup);
+                    if (fixGroup.children.length > 0) {
+                        atoFixoSelect.appendChild(fixGroup);
+                    }
                 }
+
+                const countBadge = document.getElementById('fixo-match-count');
+                if (countBadge) {
+                    countBadge.textContent = matchCount === 0
+                        ? 'Nenhum ato'
+                        : matchCount === 1 ? '1 ato' : `${matchCount} atos`;
+                }
+
+                if (matchCount === 0) {
+                    placeholder.textContent = '-- Nenhum ato encontrado --';
+                } else if (prevVal && Array.from(atoFixoSelect.options).some(o => o.value === prevVal)) {
+                    atoFixoSelect.value = prevVal;
+                } else if (matchCount === 1 && chipFilter !== 'all') {
+                    atoFixoSelect.value = firstMatchKey;
+                } else {
+                    atoFixoSelect.value = '';
+                }
+            };
+
+            const populateSelects = () => {
+                renderFixoSelect('all');
 
                 const municipios = Object.keys(municipalityToRegionMap).sort((a, b) => a.localeCompare(b));
                 incraMunicipioSelect.innerHTML = '<option value="">-- Selecione o município --</option>';
@@ -4492,10 +5320,85 @@
             }
 
             const renumberInventoryCards = () => {
-                document.querySelectorAll('#inventory-assets-list .inventory-asset-row').forEach((row, i) => {
+                const rows = document.querySelectorAll('#inventory-assets-list .inventory-asset-row');
+                rows.forEach((row, i) => {
                     const badge = row.querySelector('.inv-card-number');
                     if (badge) badge.textContent = `Bem #${i + 1}`;
                 });
+                const navBadge = document.getElementById('badge-inventario');
+                if (navBadge) {
+                    navBadge.textContent = String(rows.length);
+                    navBadge.style.display = rows.length > 0 ? 'inline-flex' : 'none';
+                }
+            };
+
+            const updateInventorySpouseClassUI = () => {
+                const hasSpouse = document.getElementById('inventory-has-spouse').value === 'sim';
+                const heirClass = document.querySelector('input[name="inventory-heir-class"]:checked')?.value || 'descendentes';
+                const isManual = document.getElementById('inventory-manual-division').checked;
+
+                const spouseHeirOpt = document.getElementById('inventory-spouse-heir-option');
+                const spouseIsHeirChk = document.getElementById('inventory-spouse-is-heir');
+                const showSpouseHeirOpt = heirClass === 'descendentes' && hasSpouse && !isManual;
+                spouseHeirOpt.style.display = showSpouseHeirOpt ? 'flex' : 'none';
+                if (!showSpouseHeirOpt) spouseIsHeirChk.checked = false;
+
+                const countGroup = document.getElementById('inventory-heir-count-group');
+                const countLabel = document.getElementById('inventory-heir-count-label');
+                const countInput = document.getElementById('inventory-heir-count');
+                const countHint = document.getElementById('inventory-heir-count-hint');
+
+                if (heirClass === 'ascendentes') countLabel.textContent = 'Qtd. Ascendentes';
+                else if (heirClass === 'colaterais') countLabel.textContent = 'Qtd. Colaterais';
+                else countLabel.textContent = 'Qtd. Descendentes (Herdeiros)';
+
+                const disableHeirCount = heirClass === 'colaterais' && hasSpouse && !isManual;
+                countInput.disabled = disableHeirCount;
+                countGroup.classList.toggle('field-disabled-muted', disableHeirCount);
+                if (disableHeirCount) {
+                    countHint.textContent = 'Cônjuge herda 100% (exclui colaterais)';
+                    countHint.style.display = 'block';
+                } else {
+                    countHint.style.display = 'none';
+                }
+
+                const noteBox = document.getElementById('inventory-spouse-class-note');
+                const noteText = document.getElementById('inventory-spouse-class-note-text');
+                if (isManual) {
+                    noteText.innerHTML = '<strong>Divisão desigual ativa:</strong> os percentuais definidos abaixo serão aplicados sobre a herança líquida (descontada a eventual meação).';
+                    noteBox.style.display = 'flex';
+                } else if (heirClass === 'colaterais' && hasSpouse) {
+                    noteText.innerHTML = '<strong>Regra legal (Art. 1.829, III CC):</strong> Na falta de descendentes e ascendentes, o cônjuge/companheiro(a) herda 100% da herança, excluindo os colaterais.';
+                    noteBox.style.display = 'flex';
+                } else if (heirClass === 'ascendentes' && hasSpouse) {
+                    noteText.innerHTML = '<strong>Concorrência obrigatória (Art. 1.837 CC):</strong> Com ascendentes, o cônjuge sempre concorre na herança (1/2 com 1 ascendente ou 1/3 com 2 ou mais), além de sua meação.';
+                    noteBox.style.display = 'flex';
+                } else {
+                    noteBox.style.display = 'none';
+                }
+            };
+
+            const updateInventoryManualPctUI = () => {
+                const spouseInput = document.getElementById('inventory-manual-spouse-pct');
+                const heirsInput = document.getElementById('inventory-manual-heirs-pct');
+                const statusEl = document.getElementById('inventory-manual-pct-status');
+                const textEl = document.getElementById('inventory-manual-pct-text');
+                const balanceBtn = document.getElementById('inventory-balance-pct-btn');
+
+                const sp = parseFloat(spouseInput.value) || 0;
+                const hp = parseFloat(heirsInput.value) || 0;
+                const total = round(sp + hp, 2);
+                const valid = sp >= 0 && hp >= 0 && Math.abs(total - 100) <= 0.01;
+
+                statusEl.classList.toggle('valid', valid);
+                statusEl.classList.toggle('invalid', !valid);
+                if (valid) {
+                    textEl.textContent = `Soma: ${formatNumberBR(total)}% ✓ (Válida)`;
+                    balanceBtn.style.display = 'none';
+                } else {
+                    textEl.textContent = `Soma atual: ${formatNumberBR(total)}% — precisa totalizar 100%`;
+                    balanceBtn.style.display = 'inline-flex';
+                }
             };
 
             function calculateInventory() {
@@ -4505,6 +5408,32 @@
                     showToast('Adicione pelo menos um bem para calcular.', 'warning');
                     return;
                 }
+
+                const hasSpouse = document.getElementById('inventory-has-spouse').value === 'sim';
+                const heirCount = parseInt(document.getElementById('inventory-heir-count').value) || 1;
+                const spouseIsHeir = document.getElementById('inventory-spouse-is-heir').checked;
+                const heirClass = document.querySelector('input[name="inventory-heir-class"]:checked')?.value || 'descendentes';
+                const isManual = document.getElementById('inventory-manual-division').checked;
+                const rawSpousePct = parseFloat(document.getElementById('inventory-manual-spouse-pct').value);
+                const rawHeirsPct = parseFloat(document.getElementById('inventory-manual-heirs-pct').value);
+                const spousePctVal = isNaN(rawSpousePct) ? 0 : rawSpousePct;
+                const heirsPctVal = isNaN(rawHeirsPct) ? 0 : rawHeirsPct;
+
+                if (shouldCalculateITCMD && isManual) {
+                    if (spousePctVal < 0 || heirsPctVal < 0 || Math.abs((spousePctVal + heirsPctVal) - 100) > 0.01) {
+                        updateInventoryManualPctUI();
+                        showToast(
+                            `Na divisão desigual, a soma de Cônjuge (${formatNumberBR(spousePctVal)}%) + Herdeiros (${formatNumberBR(heirsPctVal)}%) deve ser 100%.`,
+                            'warning',
+                            4800
+                        );
+                        document.getElementById('inventory-manual-spouse-pct').focus();
+                        return;
+                    }
+                }
+
+                const spousePct = isManual ? spousePctVal / 100 : 0;
+                const heirsPct = isManual ? heirsPctVal / 100 : 0;
 
                 const assetsData = [];
                 let hasError = false;
@@ -4533,13 +5462,12 @@
                 const batchId = `inv-${batchSequence++}`;
                 const batchLabel = `Inventário / Partilha (${assetsData.length} ${assetsData.length === 1 ? 'bem' : 'bens'})`;
                 const newItems = [];
-                let timestamp = Date.now();
 
                 const totalEscrituraValue = assetsData.reduce((sum, a) => sum + a.val, 0);
                 const escrituraAtoInfo = feeTables.notas.atosVariaveis.notas_escritura_valor;
                 const { oficial: escOficial, selo: escSelo } = findVariableFee(escrituraAtoInfo, totalEscrituraValue);
                 newItems.push({
-                    id: timestamp++,
+                    id: generateBudgetItemId(),
                     type: 'variavel',
                     category: 'notas',
                     batchId,
@@ -4556,7 +5484,7 @@
                         const baseTransmitted = asset.isMeacao ? asset.val * 0.5 : asset.val;
                         const { oficial: regOficial, selo: regSelo } = findVariableFee(registroAtoInfo, baseTransmitted);
                         newItems.push({
-                            id: timestamp++,
+                            id: generateBudgetItemId(),
                             type: 'variavel',
                             category: 'imoveis',
                             batchId,
@@ -4570,15 +5498,6 @@
                         });
                     }
                 });
-
-                // Partilha
-                const hasSpouse = document.getElementById('inventory-has-spouse').value === 'sim';
-                const heirCount = parseInt(document.getElementById('inventory-heir-count').value) || 1;
-                const spouseIsHeir = document.getElementById('inventory-spouse-is-heir').checked;
-                const heirClass = document.querySelector('input[name="inventory-heir-class"]:checked')?.value || 'descendentes';
-                const isManual = document.getElementById('inventory-manual-division').checked;
-                const spousePct = isManual ? (parseFloat(document.getElementById('inventory-manual-spouse-pct').value) || 0) / 100 : 0;
-                const heirsPct = isManual ? (parseFloat(document.getElementById('inventory-manual-heirs-pct').value) || 0) / 100 : 0;
 
                 let totalHerancaParaHerdeiros = 0;
                 let totalHerancaParaConjuge = 0;
@@ -4683,7 +5602,7 @@
                             let idText = `${heirCount} herdeiro(s) - ${isManual ? 'Manual' : heirClass}`;
                             if (totalDividasDeduzidas > 0) idText += ` | Dívidas: ${formatCurrency(totalDividasDeduzidas)}`;
                             newItems.push({
-                                id: timestamp++,
+                                id: generateBudgetItemId(),
                                 type: 'itcmd',
                                 category: 'impostos',
                                 batchId,
@@ -4702,11 +5621,11 @@
                         }
                     }
 
-                    if (hasSpouse && totalHerancaTributavelConjuge > 0) {
+                    if ((hasSpouse || isManual) && totalHerancaTributavelConjuge > 0) {
                         const { value: itcmdConjuge, rate } = calculateSingleITCMD(totalHerancaTributavelConjuge);
                         if (itcmdConjuge > 0) {
                             newItems.push({
-                                id: timestamp++,
+                                id: generateBudgetItemId(),
                                 type: 'itcmd',
                                 category: 'impostos',
                                 batchId,
@@ -4754,8 +5673,26 @@
                 const isConstructionCheckbox = document.getElementById('is-construction-checkbox');
                 const constructionFields = document.getElementById('construction-fields');
                 const multiTipBanner = document.getElementById('variavel-multi-tip');
+                const variavelQuickChips = document.getElementById('variavel-quick-chips');
+
+                const syncVariavelQuickChips = () => {
+                    const key = atoVariavelSelect.value;
+                    variavelQuickChips.querySelectorAll('.act-choice-btn').forEach(btn => {
+                        const isActive = btn.dataset.actKey === key;
+                        btn.classList.toggle('active', isActive);
+                        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                    });
+                };
+
+                variavelQuickChips.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.act-choice-btn[data-act-key]');
+                    if (!btn) return;
+                    atoVariavelSelect.value = btn.dataset.actKey;
+                    atoVariavelSelect.dispatchEvent(new Event('change'));
+                });
 
                 atoVariavelSelect.addEventListener('change', () => {
+                    syncVariavelQuickChips();
                     const key = atoVariavelSelect.value;
                     const showCombo = key === 'notas_escritura_valor' || key === 'imoveis_registro_valor';
                     comboContainer.style.display = showCombo ? 'flex' : 'none';
@@ -4825,13 +5762,12 @@
                     const naturezaAto = document.querySelector('input[name="ato_natureza"]:checked').value;
 
                     const newItems = [];
-                    let timestamp = Date.now();
 
                     const createActPair = (name, baseValue, isUsufructFlag = false, isPrincipal = true) => {
                         const { oficial, selo } = findVariableFee(atoInfo, baseValue);
                         if (oficial > 0) {
                             newItems.push({
-                                id: timestamp++,
+                                id: generateBudgetItemId(),
                                 type: 'variavel',
                                 category: serventiaKey,
                                 name,
@@ -4851,7 +5787,7 @@
                                 if (naturezaAto === 'composto') corrName += isPrincipal ? ' (Nu-Propriedade)' : ' (Usufruto)';
                                 else if (naturezaAto === 'apenas_usufruto') corrName += ' (Usufruto)';
                                 newItems.push({
-                                    id: timestamp++,
+                                    id: generateBudgetItemId(),
                                     type: 'variavel',
                                     category: corrServ,
                                     name: corrName,
@@ -4876,7 +5812,7 @@
                     if (document.getElementById('incluir-itbi').checked) {
                         const itbiValue = round(valorAtoOriginal * 0.02);
                         newItems.push({
-                            id: timestamp++,
+                            id: generateBudgetItemId(),
                             type: 'itbi',
                             category: 'impostos',
                             name: 'ITBI (2%)',
@@ -4895,7 +5831,7 @@
                             const totalItcmd = round(perDonor * donorCount);
                             if (totalItcmd > 0) {
                                 newItems.push({
-                                    id: timestamp++,
+                                    id: generateBudgetItemId(),
                                     type: 'itcmd',
                                     category: 'impostos',
                                     name: `ITCMD (${rate * 100}%) - Fracionado`,
@@ -4908,7 +5844,7 @@
                             const { value: itcmdVal, rate } = calculateSingleITCMD(valorAtoOriginal);
                             if (itcmdVal > 0) {
                                 newItems.push({
-                                    id: timestamp++,
+                                    id: generateBudgetItemId(),
                                     type: 'itcmd',
                                     category: 'impostos',
                                     name: `ITCMD (${rate * 100}%)`,
@@ -5009,7 +5945,6 @@
                     const titlePrefix = plan.settings.deedTitle ? `${plan.settings.deedTitle} · ` : '';
                     const batchLabel = `${titlePrefix}Escritura Conjunta (${plan.properties.length} ${plan.properties.length === 1 ? 'imóvel' : 'imóveis'})`;
                     const newItems = [];
-                    let timestamp = Date.now();
 
                     const propSummaryLabel = plan.properties.map(p => p.label).join(', ');
                     const deedIdentifier = plan.settings.deedTitle
@@ -5018,7 +5953,7 @@
 
                     plan.deedActs.forEach(act => {
                         newItems.push({
-                            id: timestamp++,
+                            id: generateBudgetItemId(),
                             type: 'variavel',
                             category: 'notas',
                             batchId,
@@ -5033,7 +5968,7 @@
 
                     plan.registroActs.forEach(act => {
                         newItems.push({
-                            id: timestamp++,
+                            id: generateBudgetItemId(),
                             type: 'variavel',
                             category: 'imoveis',
                             batchId,
@@ -5048,7 +5983,7 @@
 
                     plan.taxActs.forEach(act => {
                         newItems.push({
-                            id: timestamp++,
+                            id: generateBudgetItemId(),
                             type: act.type,
                             category: 'impostos',
                             batchId,
@@ -5064,6 +5999,17 @@
                 });
 
                 // --- Módulo Valor Fixo ---
+                const fixoQuickChips = document.getElementById('fixo-quick-chips');
+
+                fixoQuickChips.addEventListener('click', (e) => {
+                    const chip = e.target.closest('.filter-chip[data-filter]');
+                    if (!chip) return;
+                    fixoQuickChips.querySelectorAll('.filter-chip').forEach(c => {
+                        c.classList.toggle('active', c === chip);
+                    });
+                    renderFixoSelect(chip.dataset.filter);
+                });
+
                 document.getElementById('add-fixo').addEventListener('click', () => {
                     const selectedKey = atoFixoSelect.value;
                     if (!selectedKey) {
@@ -5075,7 +6021,7 @@
                     const qty = parseInt(document.getElementById('quantidade-fixo').value) || 1;
                     const costs = calculateCosts(atoInfo.oficial * qty, atoInfo.selo * qty);
                     addMultipleItemsToBudget([{
-                        id: Date.now(),
+                        id: generateBudgetItemId(),
                         type: 'fixo',
                         category: serventiaKey,
                         name: `${atoInfo.name} (×${qty})`,
@@ -5093,7 +6039,7 @@
                     if (!name) { showToast('Informe uma descrição para o serviço.', 'warning'); descInput.focus(); return; }
                     if (manualValue <= 0) { showToast('Informe um valor válido.', 'warning'); valInput.focus(); return; }
                     addMultipleItemsToBudget([{
-                        id: Date.now(),
+                        id: generateBudgetItemId(),
                         type: 'manual',
                         category: 'manual',
                         name,
@@ -5144,27 +6090,36 @@
 
                 document.getElementById('inventory-manual-division').addEventListener('change', (e) => {
                     document.getElementById('inventory-manual-division-panel').style.display = e.target.checked ? 'block' : 'none';
+                    updateInventoryManualPctUI();
+                    updateInventorySpouseClassUI();
+                });
+
+                document.getElementById('inventory-manual-spouse-pct').addEventListener('input', updateInventoryManualPctUI);
+                document.getElementById('inventory-manual-heirs-pct').addEventListener('input', updateInventoryManualPctUI);
+                document.getElementById('inventory-balance-pct-btn').addEventListener('click', () => {
+                    const spInput = document.getElementById('inventory-manual-spouse-pct');
+                    const hpInput = document.getElementById('inventory-manual-heirs-pct');
+                    const sp = Math.min(100, Math.max(0, round(parseFloat(spInput.value) || 0, 2)));
+                    spInput.value = sp;
+                    hpInput.value = round(100 - sp, 2);
+                    updateInventoryManualPctUI();
                 });
 
                 document.querySelectorAll('input[name="inventory-heir-class"]').forEach(radio => {
-                    radio.addEventListener('change', function () {
-                        document.getElementById('inventory-spouse-heir-option').style.display =
-                            this.value === 'descendentes' && document.getElementById('inventory-has-spouse').value === 'sim' ? 'flex' : 'none';
-                    });
+                    radio.addEventListener('change', updateInventorySpouseClassUI);
                 });
 
                 document.getElementById('inventory-calculate-itcmd').addEventListener('change', (e) => {
                     const show = e.target.checked;
                     document.getElementById('inventory-itcmd-settings').style.display = show ? 'block' : 'none';
                     document.getElementById('itcmd-disclaimer').style.display = show ? 'flex' : 'none';
+                    if (show) {
+                        updateInventorySpouseClassUI();
+                        updateInventoryManualPctUI();
+                    }
                 });
 
-                document.getElementById('inventory-has-spouse').addEventListener('change', (e) => {
-                    const isDesc = document.querySelector('input[name="inventory-heir-class"]:checked')?.value === 'descendentes';
-                    const show = e.target.value === 'sim' && isDesc;
-                    document.getElementById('inventory-spouse-heir-option').style.display = show ? 'flex' : 'none';
-                    if (e.target.value !== 'sim') document.getElementById('inventory-spouse-is-heir').checked = false;
-                });
+                document.getElementById('inventory-has-spouse').addEventListener('change', updateInventorySpouseClassUI);
 
                 // --- Módulo ITCMD Avulso ---
                 document.querySelectorAll('input[name="itcmd_avulso_tipo"]').forEach(r => {
@@ -5201,7 +6156,7 @@
 
                     if (itcmdValue > 0) {
                         addMultipleItemsToBudget([{
-                            id: Date.now(),
+                            id: generateBudgetItemId(),
                             type: 'itcmd',
                             category: 'impostos',
                             name: `ITCMD (${rateLabel})`,
@@ -5441,6 +6396,11 @@
 
                 // --- Ações no Painel de Orçamento ---
                 budgetItemsContainer.addEventListener('click', (e) => {
+                    const shortcutBtn = e.target.closest('.empty-shortcut-btn[data-jump-tab]');
+                    if (shortcutBtn) {
+                        switchTab(shortcutBtn.dataset.jumpTab);
+                        return;
+                    }
                     const removeBatchBtn = e.target.closest('.btn-remove-batch');
                     if (removeBatchBtn) {
                         removeBatchFromBudget(removeBatchBtn.dataset.batchId);
@@ -5448,31 +6408,142 @@
                     }
                     const card = e.target.closest('.budget-item-card');
                     if (!card) return;
-                    const itemId = parseInt(card.dataset.id);
+                    const itemId = parseInt(card.dataset.id, 10);
+                    const itemIndex = parseInt(card.dataset.index, 10);
 
-                    if (e.target.closest('.remove-btn')) {
+                    if (e.target.closest('.move-up-btn')) {
+                        moveBudgetItem(itemIndex, itemIndex - 1);
+                    } else if (e.target.closest('.move-down-btn')) {
+                        moveBudgetItem(itemIndex, itemIndex + 1);
+                    } else if (e.target.closest('.duplicate-btn')) {
+                        duplicateBudgetItem(itemId);
+                    } else if (e.target.closest('.remove-btn')) {
                         removeItemFromBudget(itemId);
                     } else if (e.target.closest('.details-toggle-btn')) {
+                        const toggleBtn = e.target.closest('.details-toggle-btn');
                         const drawer = card.querySelector('.budget-item-details');
-                        if (drawer) drawer.classList.toggle('open');
+                        if (drawer) {
+                            const willOpen = !drawer.classList.contains('open');
+                            drawer.classList.toggle('open', willOpen);
+                            toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                            if (willOpen) openDetailsIds.add(itemId);
+                            else openDetailsIds.delete(itemId);
+                        }
                     } else if (e.target.closest('.edit-btn')) {
                         const item = budgetItems.find(i => i.id === itemId);
                         if (item) {
                             document.getElementById('edit-item-id-hidden').value = item.id;
                             document.getElementById('edit-item-name').value = item.name;
                             document.getElementById('edit-item-identifier').value = item.identifier || '';
+                            const valueGroup = document.getElementById('edit-item-value-group');
+                            const valueInput = document.getElementById('edit-item-value');
+                            const tableHint = document.getElementById('edit-item-table-hint');
+                            if (item.type === 'manual') {
+                                valueGroup.style.display = 'block';
+                                tableHint.style.display = 'none';
+                                valueInput.value = formatNumberBR(item.costs?.subtotal || 0);
+                            } else {
+                                valueGroup.style.display = 'none';
+                                tableHint.style.display = 'block';
+                                valueInput.value = '';
+                            }
                             openModal('edit-item-modal-container');
                         }
                     }
                 });
 
+                // Drag & Drop Reordering on Budget Cards
+                const clearDragClasses = () => {
+                    budgetItemsContainer.querySelectorAll('.budget-item-card').forEach(c => {
+                        c.classList.remove('dragging', 'drag-over-top', 'drag-over-bottom');
+                    });
+                };
+
+                budgetItemsContainer.addEventListener('dragstart', (e) => {
+                    const card = e.target.closest('.budget-item-card');
+                    if (!card) return;
+                    draggedItemIndex = parseInt(card.dataset.index, 10);
+                    if (e.dataTransfer) {
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/plain', String(draggedItemIndex));
+                    }
+                    requestAnimationFrame(() => card.classList.add('dragging'));
+                });
+
+                budgetItemsContainer.addEventListener('dragover', (e) => {
+                    if (draggedItemIndex === null) return;
+                    const card = e.target.closest('.budget-item-card');
+                    if (!card) return;
+                    e.preventDefault();
+                    if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+                    const targetIdx = parseInt(card.dataset.index, 10);
+                    budgetItemsContainer.querySelectorAll('.drag-over-top, .drag-over-bottom').forEach(c => {
+                        if (c !== card) c.classList.remove('drag-over-top', 'drag-over-bottom');
+                    });
+                    if (targetIdx === draggedItemIndex) {
+                        card.classList.remove('drag-over-top', 'drag-over-bottom');
+                        return;
+                    }
+                    const rect = card.getBoundingClientRect();
+                    const isBottomHalf = e.clientY >= rect.top + rect.height / 2;
+                    card.classList.toggle('drag-over-bottom', isBottomHalf);
+                    card.classList.toggle('drag-over-top', !isBottomHalf);
+                });
+
+                budgetItemsContainer.addEventListener('dragleave', (e) => {
+                    const card = e.target.closest('.budget-item-card');
+                    if (card && !card.contains(e.relatedTarget)) {
+                        card.classList.remove('drag-over-top', 'drag-over-bottom');
+                    }
+                });
+
+                budgetItemsContainer.addEventListener('drop', (e) => {
+                    const card = e.target.closest('.budget-item-card');
+                    const sourceIdx = draggedItemIndex !== null
+                        ? draggedItemIndex
+                        : parseInt(e.dataTransfer?.getData('text/plain') || '-1', 10);
+                    draggedItemIndex = null;
+                    if (!card || isNaN(sourceIdx) || sourceIdx < 0) {
+                        clearDragClasses();
+                        return;
+                    }
+                    e.preventDefault();
+                    const rawTargetIdx = parseInt(card.dataset.index, 10);
+                    const rect = card.getBoundingClientRect();
+                    const isBottomHalf = e.clientY >= rect.top + rect.height / 2;
+                    const insertPos = isBottomHalf ? rawTargetIdx + 1 : rawTargetIdx;
+                    const toIdx = sourceIdx < insertPos ? insertPos - 1 : insertPos;
+                    clearDragClasses();
+                    if (!isNaN(toIdx) && toIdx !== sourceIdx) {
+                        moveBudgetItem(sourceIdx, Math.max(0, Math.min(toIdx, budgetItems.length - 1)));
+                    }
+                });
+
+                budgetItemsContainer.addEventListener('dragend', () => {
+                    draggedItemIndex = null;
+                    clearDragClasses();
+                });
+
                 // Edit Modal
                 const saveEdit = () => {
-                    const id = parseInt(document.getElementById('edit-item-id-hidden').value);
+                    const id = parseInt(document.getElementById('edit-item-id-hidden').value, 10);
                     const item = budgetItems.find(i => i.id === id);
                     if (item) {
+                        if (item.type === 'manual') {
+                            const newVal = parseCurrency(document.getElementById('edit-item-value').value);
+                            if (newVal <= 0) {
+                                showToast('Informe um valor válido maior que zero para o serviço manual.', 'warning');
+                                document.getElementById('edit-item-value').focus();
+                                return;
+                            }
+                            item.costs = {
+                                oficial: newVal, fuju: 0, fundimper: 0,
+                                fundep: 0, fumorpge: 0, selo: 0, subtotal: newVal
+                            };
+                        }
                         item.name = document.getElementById('edit-item-name').value.trim() || item.name;
                         item.identifier = document.getElementById('edit-item-identifier').value.trim();
+                        recentlyHighlightedIds.add(item.id);
                         renderBudget();
                         showToast('Item atualizado.', 'success', 2000);
                     }
@@ -5482,34 +6553,159 @@
                 document.getElementById('edit-item-cancel-btn').addEventListener('click', () => closeModal('edit-item-modal-container'));
                 document.getElementById('edit-item-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveEdit(); });
                 document.getElementById('edit-item-identifier').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveEdit(); });
+                document.getElementById('edit-item-value').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveEdit(); });
 
-                // Budget Toolbar
-                budgeterNameInput.addEventListener('input', () => {
-                    syncBudgeterNameToPrint();
-                    saveStateToStorage();
+                // Múltiplos Orçamentos Salvos (Histórico Local)
+                savedBudgetsSelect.addEventListener('change', (e) => {
+                    const nextId = e.target.value;
+                    if (!nextId || nextId === activeBudgetId) return;
+                    syncActiveBudgetFields();
+                    activeBudgetId = nextId;
+                    applyActiveBudgetToUI(getActiveBudgetRecord());
+                    renderBudget();
+                    showToast(`Orçamento "${getActiveBudgetRecord()?.title || ''}" carregado.`, 'info', 2200);
                 });
 
-                copyWhatsappBtn.addEventListener('click', async () => {
-                    if (budgetItems.length === 0) return;
-                    const text = buildWhatsAppSummary();
-                    const ok = await copyTextToClipboard(text);
-                    if (ok) showToast('Resumo copiado para colar no WhatsApp!', 'success');
-                    else showToast('Não foi possível copiar automaticamente.', 'error');
+                document.getElementById('new-budget-btn').addEventListener('click', () => {
+                    syncActiveBudgetFields();
+                    const created = createBudgetRecord(`Orçamento #${budgetIdSequence}`);
+                    savedBudgets.push(created);
+                    activeBudgetId = created.id;
+                    applyActiveBudgetToUI(created);
+                    renderBudget();
+                    showToast('Novo orçamento criado.', 'success', 2200);
                 });
+
+                document.getElementById('duplicate-budget-btn').addEventListener('click', () => {
+                    syncActiveBudgetFields();
+                    const orig = getActiveBudgetRecord();
+                    if (!orig) return;
+                    const clonedItems = ensureUniqueBudgetIds(JSON.parse(JSON.stringify(orig.items || [])));
+                    const dup = createBudgetRecord(`${orig.title} (Cópia)`, {
+                        budgeterName: orig.budgeterName,
+                        clientName: orig.clientName,
+                        notes: orig.notes,
+                        batchSequence: orig.batchSequence || 1,
+                        items: clonedItems
+                    });
+                    savedBudgets.push(dup);
+                    activeBudgetId = dup.id;
+                    applyActiveBudgetToUI(dup);
+                    renderBudget();
+                    showToast('Orçamento duplicado no histórico.', 'success', 2400);
+                });
+
+                document.getElementById('rename-budget-btn').addEventListener('click', () => {
+                    const rec = getActiveBudgetRecord();
+                    const input = document.getElementById('rename-budget-input');
+                    input.value = rec?.title || '';
+                    openModal('rename-budget-modal');
+                    setTimeout(() => { input.focus(); input.select(); }, 50);
+                });
+
+                const saveBudgetRename = () => {
+                    const rec = getActiveBudgetRecord();
+                    const newTitle = document.getElementById('rename-budget-input').value.trim();
+                    if (!newTitle) {
+                        showToast('Informe um título para o orçamento.', 'warning');
+                        return;
+                    }
+                    if (rec) {
+                        rec.title = newTitle;
+                        saveStateToStorage();
+                        showToast('Título do orçamento atualizado.', 'success', 2000);
+                    }
+                    closeModal('rename-budget-modal');
+                };
+                document.getElementById('rename-budget-save-btn').addEventListener('click', saveBudgetRename);
+                document.getElementById('rename-budget-cancel-btn').addEventListener('click', () => closeModal('rename-budget-modal'));
+                document.getElementById('rename-budget-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveBudgetRename(); });
+
+                document.getElementById('delete-budget-btn').addEventListener('click', async () => {
+                    const rec = getActiveBudgetRecord();
+                    if (!rec) return;
+                    const wasOnly = savedBudgets.length <= 1;
+                    const ok = await confirmAction({
+                        title: wasOnly ? 'Reiniciar orçamento principal?' : `Excluir "${rec.title}"?`,
+                        message: wasOnly
+                            ? 'Como este é o único orçamento salvo, todos os lançamentos e campos serão limpos.'
+                            : 'Este orçamento salvo será removido do histórico local deste navegador.',
+                        confirmText: wasOnly ? 'Sim, reiniciar' : 'Sim, excluir orçamento'
+                    });
+                    if (!ok) return;
+
+                    if (savedBudgets.length <= 1) {
+                        const target = savedBudgets[0] || createBudgetRecord('Orçamento Principal');
+                        savedBudgets = [target];
+                        activeBudgetId = target.id;
+                        target.title = 'Orçamento Principal';
+                        target.items = [];
+                        target.clientName = '';
+                        target.notes = '';
+                        applyActiveBudgetToUI(target);
+                        renderBudget();
+                        showToast('Orçamento reiniciado.', 'info', 2500);
+                    } else {
+                        const idx = savedBudgets.findIndex(b => b.id === activeBudgetId);
+                        if (idx !== -1) savedBudgets.splice(idx, 1);
+                        if (savedBudgets.length === 0) {
+                            savedBudgets.push(createBudgetRecord('Orçamento Principal'));
+                        }
+                        const safeIdx = idx === -1 ? 0 : Math.min(savedBudgets.length - 1, Math.max(0, idx - 1));
+                        const nextRec = savedBudgets[safeIdx];
+                        activeBudgetId = nextRec.id;
+                        applyActiveBudgetToUI(nextRec);
+                        renderBudget();
+                        showToast('Orçamento excluído do histórico.', 'info', 2500);
+                    }
+                });
+
+                // Meta Inputs (Por / Cliente / Obs.)
+                [budgeterNameInput, budgetClientInput, budgetNotesInput].forEach(inp => {
+                    inp.addEventListener('input', () => {
+                        syncBudgeterNameToPrint();
+                        saveStateToStorage();
+                    });
+                });
+
+                // Floating Mobile Summary Bar
+                document.getElementById('mobile-fab-scroll-btn').addEventListener('click', () => {
+                    const target = document.querySelector('.budget-section');
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+
+                const budgetAside = document.querySelector('.budget-section');
+                if (budgetAside && 'IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver((entries) => {
+                        budgetSectionInView = entries[0].isIntersecting;
+                        updateMobileFab();
+                    }, { threshold: 0.08 });
+                    observer.observe(budgetAside);
+                }
 
                 clearBudgetButton.addEventListener('click', async () => {
                     const ok = await confirmAction({
                         title: 'Limpar todo o orçamento?',
-                        message: 'Todos os atos e tributos lançados serão removidos. Essa ação não pode ser desfeita.',
+                        message: 'Todos os atos e tributos lançados neste orçamento serão removidos.',
                         confirmText: 'Sim, limpar tudo'
                     });
                     if (!ok) return;
+                    const targetBudget = activeBudgetId;
+                    const snapshots = budgetItems.map((item, index) => ({
+                        index,
+                        item: JSON.parse(JSON.stringify(item))
+                    }));
+                    openDetailsIds.clear();
                     budgetItems = [];
                     renderBudget();
-                    showToast('Orçamento limpo.', 'info');
+                    showToast('Orçamento limpo.', 'info', 5500, snapshots.length > 0 ? {
+                        label: 'Desfazer',
+                        onClick: () => restoreBudgetSnapshots(snapshots, targetBudget)
+                    } : null);
                 });
 
                 printButton.addEventListener('click', () => {
+                    syncBudgeterNameToPrint();
                     printDateSpan.textContent = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
                     openModal('print-modal-container');
                 });
@@ -5838,14 +7034,23 @@
                 initSteppers();
                 populateSelects();
                 setupEventListeners();
-                loadStateFromStorage();
+                const hadRestoredItems = loadStateFromStorage();
 
                 // Inicializa 1 bem no Inventário e 2 imóveis no módulo Múltiplos Imóveis
                 addInventoryAssetRow();
                 addMultiPropertyCard();
                 addMultiPropertyCard();
+                updateInventorySpouseClassUI();
+                updateInventoryManualPctUI();
 
                 renderBudget();
+                if (hadRestoredItems) {
+                    showToast(
+                        `Orçamento salvo restaurado (${budgetItems.length} ${budgetItems.length === 1 ? 'item' : 'itens'}).`,
+                        'info',
+                        3500
+                    );
+                }
             };
 
             init();
